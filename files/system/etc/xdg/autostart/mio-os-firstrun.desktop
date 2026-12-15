@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=mio-os primo avvio
+Comment=Applica lo schema colori di mio-os al primo accesso
+Exec=/bin/bash /usr/libexec/mio-os-firstrun
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

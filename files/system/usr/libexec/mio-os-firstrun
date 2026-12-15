@@ -1,0 +1,11 @@
+#!/bin/bash
+# mio-os: applica lo schema colori una sola volta per ogni utente.
+# Se l'utente poi cambia i colori, la sua scelta viene rispettata.
+
+marker="${XDG_CONFIG_HOME:-$HOME/.config}/mio-os-firstrun-done"
+[ -e "$marker" ] && exit 0
+
+# Attende che Plasma sia completamente avviato
+sleep 5
+
+plasma-apply-colorscheme MioOSTricolore && touch "$marker"
