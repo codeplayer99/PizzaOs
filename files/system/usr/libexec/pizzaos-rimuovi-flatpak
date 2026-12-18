@@ -5,11 +5,19 @@
 # un'app, non gli viene tolta di nuovo.
 
 set -u
-VERSIONE_LISTA=1
+VERSIONE_LISTA=2
 MARKER="/var/lib/pizzaos/flatpak-rimossi-v${VERSIONE_LISTA}"
 
+# Le app non presenti vengono semplicemente saltate
 DA_RIMUOVERE=(
     org.mozilla.firefox
+    org.libreoffice.LibreOffice
+    org.gnome.DejaDup
+    org.kde.haruna
+    org.kde.qrca
+    org.deskflow.deskflow
+    org.kde.kdeconnect
+    org.kde.kwrite
 )
 
 [ -e "$MARKER" ] && exit 0

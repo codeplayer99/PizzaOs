@@ -28,8 +28,9 @@ modules:
       - notify: true
         scope: system
         install:
-          - org.libreoffice.LibreOffice
+          - org.onlyoffice.desktopeditors
           - com.google.Chrome
+          - org.videolan.VLC
 
   # Rimozione dei Flatpak indesiderati (default-flatpaks v2 sa solo installare)
   - type: systemd
