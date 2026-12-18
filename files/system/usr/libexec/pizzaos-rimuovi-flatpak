@@ -5,7 +5,7 @@
 # un'app, non gli viene tolta di nuovo.
 
 set -u
-VERSIONE_LISTA=2
+VERSIONE_LISTA=3
 MARKER="/var/lib/pizzaos/flatpak-rimossi-v${VERSIONE_LISTA}"
 
 # Le app non presenti vengono semplicemente saltate
@@ -18,6 +18,17 @@ DA_RIMUOVERE=(
     org.deskflow.deskflow
     org.kde.kdeconnect
     org.kde.kwrite
+    com.github.tchx84.Flatseal
+    io.github.flattool.Warehouse
+    io.github.DenysMb.Kontainer
+    io.github.kolunmi.Bazaar
+    org.kde.kcalc
+    org.kde.kclock
+    org.kde.kweather
+    org.kde.skanpage
+    org.gnome.Firmware
+    org.fkoehler.KTailctl
+    org.fcitx.Fcitx5
 )
 
 [ -e "$MARKER" ] && exit 0

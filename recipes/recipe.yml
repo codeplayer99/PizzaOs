@@ -36,6 +36,8 @@ modules:
   - type: script
     snippets:
       - "rm -f /usr/share/applications/dev.getaurora.discussions.desktop /usr/share/applications/dev.getaurora.documentation.desktop"
+      # Bazaar non deve essere reinstallato da Aurora a ogni avvio
+      - "rm -f /usr/share/flatpak/preinstall.d/bazaar.preinstall"
       - "for f in org.kde.kinfocenter.desktop org.kde.plasma.emojier.desktop org.freedesktop.IBus.Panel.Emojier.desktop org.freedesktop.IBus.Panel.Extension.Gtk3.desktop; do p=/usr/share/applications/$f; [ -f \"$p\" ] || continue; sed -i '/^NoDisplay=/d' \"$p\"; sed -i '0,/^\\[Desktop Entry\\]/s//[Desktop Entry]\\nNoDisplay=true/' \"$p\"; done"
 
   # Applicazioni Flatpak (da Flathub), gestite a ogni avvio

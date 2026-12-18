@@ -1,7 +1,7 @@
 [Unit]
 Description=PizzaOS: rimozione dei Flatpak non previsti
 After=local-fs.target
-ConditionPathExists=!/var/lib/pizzaos/flatpak-rimossi-v2
+ConditionPathExists=!/var/lib/pizzaos/flatpak-rimossi-v3
 
 [Service]
 Type=oneshot
