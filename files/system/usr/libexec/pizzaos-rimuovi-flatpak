@@ -21,7 +21,6 @@ DA_RIMUOVERE=(
     com.github.tchx84.Flatseal
     io.github.flattool.Warehouse
     io.github.DenysMb.Kontainer
-    io.github.kolunmi.Bazaar
     org.kde.kcalc
     org.kde.kclock
     org.kde.kweather
