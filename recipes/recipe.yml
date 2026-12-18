@@ -38,6 +38,13 @@ modules:
       - "rm -f /usr/share/applications/dev.getaurora.discussions.desktop /usr/share/applications/dev.getaurora.documentation.desktop"
       - "for f in org.kde.kinfocenter.desktop org.kde.plasma.emojier.desktop org.freedesktop.IBus.Panel.Emojier.desktop org.freedesktop.IBus.Panel.Extension.Gtk3.desktop; do p=/usr/share/applications/$f; [ -f \"$p\" ] || continue; sed -i '/^NoDisplay=/d' \"$p\"; sed -i '0,/^\\[Desktop Entry\\]/s//[Desktop Entry]\\nNoDisplay=true/' \"$p\"; done"
 
+  # Desktop leggero di default: animazioni istantanee, niente sfocatura/contrasto,
+  # indicizzazione dei file (Baloo) spenta. Modifica i predefiniti di Aurora
+  # senza sostituirli; ogni utente puo' riattivare tutto dalle Impostazioni.
+  - type: script
+    snippets:
+      - "D=/usr/share/kde-settings/kde-profile/default/xdg; kwriteconfig6 --file $D/kdeglobals --group KDE --key AnimationDurationFactor 0 && kwriteconfig6 --file $D/kwinrc --group Plugins --key blurEnabled false && kwriteconfig6 --file $D/kwinrc --group Plugins --key contrastEnabled false && kwriteconfig6 --file $D/baloofilerc --group 'Basic Settings' --key Indexing-Enabled false && grep -q '^AnimationDurationFactor=0' $D/kdeglobals && grep -q '^blurEnabled=false' $D/kwinrc && grep -q '^contrastEnabled=false' $D/kwinrc && grep -q '^Indexing-Enabled=false' $D/baloofilerc && cat $D/kwinrc $D/baloofilerc"
+
   # Applicazioni Flatpak (da Flathub), gestite a ogni avvio
   - type: default-flatpaks
     configurations:
