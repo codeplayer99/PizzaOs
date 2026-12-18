@@ -30,8 +30,12 @@ modules:
         install:
           - org.libreoffice.LibreOffice
           - com.google.Chrome
-        remove:
-          - org.mozilla.firefox
+
+  # Rimozione dei Flatpak indesiderati (default-flatpaks v2 sa solo installare)
+  - type: systemd
+    system:
+      enabled:
+        - pizzaos-rimuovi-flatpak.service
 
   # Configura la verifica delle firme delle tue immagini
   - type: signing

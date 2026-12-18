@@ -1,0 +1,28 @@
+#!/bin/bash
+# PizzaOS: rimuove una sola volta i Flatpak di sistema che PizzaOS non vuole
+# (per esempio quelli installati dalla ISO di Aurora).
+# Gira una volta per versione della lista: se poi l'utente reinstalla
+# un'app, non gli viene tolta di nuovo.
+
+set -u
+VERSIONE_LISTA=1
+MARKER="/var/lib/pizzaos/flatpak-rimossi-v${VERSIONE_LISTA}"
+
+DA_RIMUOVERE=(
+    org.mozilla.firefox
+)
+
+[ -e "$MARKER" ] && exit 0
+
+for app in "${DA_RIMUOVERE[@]}"; do
+    if flatpak info --system "$app" >/dev/null 2>&1; then
+        echo "Rimuovo $app"
+        flatpak uninstall --system --noninteractive "$app"
+    fi
+done
+
+# Toglie i runtime rimasti senza applicazioni
+flatpak uninstall --system --noninteractive --unused || true
+
+mkdir -p /var/lib/pizzaos
+touch "$MARKER"

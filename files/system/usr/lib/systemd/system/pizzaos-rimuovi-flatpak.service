@@ -1,0 +1,11 @@
+[Unit]
+Description=PizzaOS: rimozione dei Flatpak non previsti
+After=local-fs.target
+ConditionPathExists=!/var/lib/pizzaos/flatpak-rimossi-v1
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /usr/libexec/pizzaos-rimuovi-flatpak
+
+[Install]
+WantedBy=multi-user.target
